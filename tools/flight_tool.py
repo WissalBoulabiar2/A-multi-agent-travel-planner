@@ -14,8 +14,8 @@ os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
 
 # Default origin when user says only destination, e.g. "Japan trip"
-# Change this if your default location is not Bangladesh/Tunis.
-DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "TUN")
+# Change this if your default location is not Bangladesh/Dhaka.
+DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "DAC")
 
 
 BASE_URL = "https://api.aviationstack.com/v1/flights"
@@ -64,7 +64,7 @@ COUNTRY_ALIASES = {
 
 # Preferred main airport for country-level search
 COUNTRY_MAIN_AIRPORT = {
-    "BD": "TUN",
+    "BD": "DAC",
     "IN": "DEL",
     "JP": "NRT",
     "US": "JFK",
@@ -92,7 +92,7 @@ COUNTRY_MAIN_AIRPORT = {
 
 
 CITY_MAIN_AIRPORT = {
-    "Tunis": "TUN",
+    "dhaka": "DAC",
     "delhi": "DEL",
     "new delhi": "DEL",
     "mumbai": "BOM",
@@ -221,11 +221,11 @@ def resolve_location_to_iata(location: str):
     Converts country/city/airport/IATA into IATA code.
 
     Examples:
-    Bangladesh -> TUN
+    Bangladesh -> DAC
     Japan -> NRT
-    Tunis -> TUN
+    Dhaka -> DAC
     Tokyo -> NRT
-    TUN -> TUN
+    DAC -> DAC
     """
 
     if not location:
@@ -327,8 +327,8 @@ def parse_route(query: str):
 
     Can return:
     None, None  -> global live flights
-    TUN, NRT    -> filtered route
-    TUN, None   -> all flights from TUN
+    DAC, NRT    -> filtered route
+    DAC, None   -> all flights from DAC
     None, NRT   -> all flights to NRT
     """
 
@@ -350,7 +350,7 @@ def parse_route(query: str):
     if any(keyword in q_lower for keyword in global_keywords):
         return None, None
 
-    # Direct IATA code route: TUN to NRT
+    # Direct IATA code route: DAC to NRT
     codes = re.findall(r"\b[A-Z]{3}\b", q)
 
     if len(codes) >= 2:
